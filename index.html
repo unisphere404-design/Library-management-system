@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stellar Library — Glass UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-bg-shape" aria-hidden="true"></div>
+  <div class="app-frame">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="logo-blob">📚</div>
+        <div>
+          <div class="brand-title">Stellar Library</div>
+          <div class="brand-sub">Glass UI — Smooth & Responsive</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInputSidebar" placeholder="Search books..." aria-label="Search books" />
+        <select id="categoryFilter" class="filter" aria-label="Filter category">
+          <option value="">All</option>
+        </select>
+      </div>
+
+      <div class="section-title">All Books</div>
+      <nav class="book-list" id="bookList" role="list"></nav>
+
+      <div style="margin-top:auto">
+        <div class="hint">Tip: click a book on the left to highlight it in the grid.</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-wrap">
+      <header class="header">
+        <div class="header-left">
+          <h1>Library Management</h1>
+          <div class="hint">Fast search, borrow/return, smooth animations</div>
+        </div>
+        <div class="header-right">
+          <div class="controls">
+            <button class="btn ghost" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn primary" id="refreshBtn">Refresh</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div>
+          <div class="panel">
+            <form id="addBookForm" class="fade-in">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <input id="bookTitle" placeholder="Title" required />
+                <input id="bookAuthor" placeholder="Author" required />
+                <input id="bookYear" placeholder="Year" style="width:120px" />
+                <select id="bookCategory" style="width:160px">
+                  <option>General</option>
+                  <option>Novel</option>
+                  <option>Science</option>
+                  <option>Technology</option>
+                  <option>Math</option>
+                  <option>History</option>
+                  <option>Philosophy</option>
+                </select>
+                <button class="btn primary" type="submit">Add Book</button>
+              </div>
+            </form>
+
+            <div style="height:12px"></div>
+
+            <div class="books-grid" id="booksGrid" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="panel widget">
+            <div class="stats">
+              <div class="stat"><div class="num" id="statTotal">0</div><div class="label">Total</div></div>
+              <div class="stat"><div class="num" id="statBorrowed">0</div><div class="label">Borrowed</div></div>
+              <div class="stat"><div class="num" id="statAvailable">0</div><div class="label">Available</div></div>
+              <div class="stat"><div class="num" id="statStudents">0</div><div class="label">Students</div></div>
+            </div>
+
+            <div style="height:8px"></div>
+
+            <div>
+              <form id="addStudentForm" class="fade-in">
+                <input id="studentName" placeholder="Student name" />
+                <input id="studentId" placeholder="Student ID" style="width:140px" />
+                <button class="btn" type="submit">Add Student</button>
+              </form>
+            </div>
+
+            <div style="height:8px"></div>
+            <div class="section-title">Students</div>
+            <div class="student-list" id="studentsContainer"></div>
+
+            <div style="height:8px"></div>
+            <div class="section-title">Borrow / Return</div>
+            <div style="display:flex;gap:8px;flex-direction:column">
+              <select id="borrowBookSelect"></select>
+              <select id="borrowStudentSelect"></select>
+              <div style="display:flex;gap:8px">
+                <button id="borrowBtn" class="small-btn primary">Borrow</button>
+                <button id="returnBtn" class="small-btn ghost">Return</button>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
